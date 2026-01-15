@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  embed:
+    build: ./embed
+    volumes:
+      - ./shared:/shared
+
+  drift:
+    build: ./drift_check
+    volumes:
+      - ./shared:/shared
+    depends_on:
+      - embed
+
+  retrain:
+    build: ./retrain
+    volumes:
+      - ./shared:/shared
+    depends_on:
+      - drift
+
+  
